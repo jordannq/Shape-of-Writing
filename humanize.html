@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humanize</title>
+<meta name="description" content="Paste AI-sounding text. Claude breaks it down sentence by sentence and rebuilds it in a human voice, shown as a 3D hologram of word shapes assembling into one form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lab instrument: quiet controls on the left, the hologram does the talking.
+   IDEA: every word is a tiny shape; AI text arrives as identical orange cubes on a perfect sphere, gets pulled apart sentence by sentence, and is rebuilt word by word into a blue brain of mixed shapes.
+   PICTURE: full-height 3D stage, never the same twice.
+   COLOUR and TYPE: black void, orange #ff9a1f machine, blue #3fb6ff human; Outfit + Inter.
+   LAYOUT: panel left (input, result, breakdown), sticky stage right; stage on top on phones. */
+:root{color-scheme:dark;--bg:#000;--ink:#e6edf5;--mut:#8b9aac;--line:#1b2532;--card:#080c12;--ai:#ff9a1f;--hu:#3fb6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,3vw,40px)}h2{font-size:20px;margin:28px 0 10px}
+a{color:inherit}
+.app{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:100vh}
+.panel{padding:22px clamp(16px,2.4vw,32px) 60px;border-right:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:15px}
+.top a{text-decoration:none;color:var(--mut);padding:10px 0}.top a:hover{color:var(--ink)}
+.lead{color:var(--mut);margin:8px 0 18px}
+textarea{width:100%;min-height:220px;font:16px/1.55 Inter,sans-serif;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,select{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.go{background:var(--hu);border-color:var(--hu);color:#00121f;padding:0 26px}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hu);outline-offset:2px}
+.status{font-size:14px;color:var(--mut);min-height:22px}.status.err{color:var(--ai)}
+.score{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:6px 10px;align-items:center;font-size:14px;margin:6px 0 14px}
+.score i{display:block;height:8px;border-radius:99px;background:#1b2532;overflow:hidden}.score i b{display:block;height:100%;border-radius:99px}
+.score em{font-style:normal;text-align:right;white-space:nowrap}
+.final{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.chip.t{border-color:color-mix(in srgb,var(--ai) 60%,transparent);color:var(--ai)}
+.card{border-left:2px solid var(--line);padding:4px 0 4px 14px;margin:0 0 18px}
+.card .o{color:var(--mut);font-size:15px}.card .sk{font-size:13px;color:var(--mut)}
+.card .n{color:var(--hu);font-size:15px;margin-top:6px}.card .mv{font-size:13px;color:var(--mut)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.phase{position:absolute;left:20px;top:16px;right:20px;font:600 15px Outfit,sans-serif;pointer-events:none;text-shadow:0 0 10px #000}
+.phase span{display:block;font:400 13px Inter,sans-serif;color:var(--mut)}
+.legend{position:absolute;left:20px;bottom:16px;right:20px;display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);pointer-events:none}
+.legend b{font-weight:500}
+.hidden{display:none}
+@media(max-width:860px){.app{grid-template-columns:1fr}.stage{order:-1;position:relative;height:min(62vh,520px)}.panel{border-right:0}}
+</style>
+</head>
+<body>
+<div class="app">
+ <main class="panel">
+  <div class="top"><a href="index.html">&larr; Shapes</a><span style="color:var(--mut)">Powered by Claude</span></div>
+  <h1>Humanize</h1>
+  <p class="lead">Paste your text. Claude breaks it into sentences, finds the machine patterns in each one, and rebuilds it in a human voice. Every run picks a new voice, so you never get the same result twice.</p>
+  <form id="f">
+   <textarea id="inp" aria-label="Text to humanize" placeholder="Paste AI-written text here..."></textarea>
+   <div class="row">
+    <button class="go" id="go" type="submit">Humanize</button>
+    <select id="tone" aria-label="Tone"><option value="match">Tone: match original</option><option value="casual">Tone: casual</option><option value="academic">Tone: academic</option></select>
+    <span class="status" id="cnt"></span>
+   </div>
+  </form>
+  <div class="status" id="st" aria-live="polite"></div>
+  <section id="res" class="hidden">
+   <h2>Rebuilt text</h2>
+   <div class="score" id="score"></div>
+   <div class="final" id="final"></div>
+   <div class="row"><button id="copy" type="button">Copy</button><button id="again" type="button">Rebuild again</button></div>
+   <div class="chips" id="voice"></div>
+   <h2>Sentence by sentence</h2>
+   <div id="bd"></div>
+  </section>
+ </main>
+ <div class="stage" id="stage">
+  <div class="phase" id="ph">Waiting for text<span>Drag to spin, scroll to zoom</span></div>
+  <div class="legend"><span><b style="color:var(--ai)">&#9632;</b> original words</span><span><b style="color:var(--hu)">&#9650;&#9670;&#11043;</b> rebuilt words (shape set by length)</span></div>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="lib.js"></script>
+<script>{
+const $=id=>document.getElementById(id);
+const inp=$("inp"),st=$("st");
+try{inp.value=localStorage.getItem("hz-draft")||""}catch(e){}
+const count=()=>{$("cnt").textContent=inp.value.trim()?words(inp.value).length+" words":""};count();
+inp.addEventListener("input",()=>{count();try{localStorage.setItem("hz-draft",inp.value)}catch(e){}});
+
+/* ---------- 3D stage ---------- */
+let S3=null;
+if(window.THREE){try{S3=makeStage($("stage"))}catch(e){S3=null}}
+if(!S3)$("ph").innerHTML='3D view unavailable<span>The rewrite still works below.</span>';
+
+function makeStage(box){
+ const T=THREE,r=new T.WebGLRenderer({antialias:true});r.setClearColor(0,1);r.setPixelRatio(Math.min(devicePixelRatio||1,2));box.prepend(r.domElement);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,100);cam.position.z=5.6;const g=new T.Group();sc.add(g);
+ const glowC=document.createElement("canvas");glowC.width=glowC.height=64;const gx=glowC.getContext("2d");const gr=gx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.3,"rgba(255,255,255,.45)");gr.addColorStop(1,"rgba(255,255,255,0)");gx.fillStyle=gr;gx.fillRect(0,0,64,64);const tex=new T.CanvasTexture(glowC);
+ const add=T.AdditiveBlending;
+ {const p=[];for(let i=0;i<500;i++){const v=new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(7+Math.random()*14);p.push(v.x,v.y,v.z)}const dg=new T.BufferGeometry();dg.setAttribute("position",new T.Float32BufferAttribute(p,3));sc.add(new T.Points(dg,new T.PointsMaterial({size:.05,color:0x5d6e82,map:tex,transparent:true,opacity:.5,depthWrite:false,blending:add})))}
+ const CAP=1500;const geos={cube:new T.BoxGeometry(1,1,1),tet:new T.TetrahedronGeometry(.75),oct:new T.OctahedronGeometry(.68),ico:new T.IcosahedronGeometry(.62),dod:new T.DodecahedronGeometry(.62)};
+ const meshes={};for(const k in geos){const m=new T.InstancedMesh(geos[k],new T.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.95,depthWrite:false,blending:add}),CAP);m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.setColorAt(0,new T.Color());m.count=0;m.frustumCulled=false;g.add(m);meshes[k]=m}
+ const gp=new T.BufferGeometry();const gpos=new Float32Array(CAP*2*3),gcol=new Float32Array(CAP*2*3);gp.setAttribute("position",new T.BufferAttribute(gpos,3).setUsage(T.DynamicDrawUsage));gp.setAttribute("color",new T.BufferAttribute(gcol,3).setUsage(T.DynamicDrawUsage));
+ const glow=new T.Points(gp,new T.PointsMaterial({size:.13,vertexColors:true,map:tex,transparent:true,depthWrite:false,blending:add}));glow.frustumCulled=false;g.add(glow);
+ let deco=[];const clearDeco=()=>{deco.forEach(o=>{g.remove(o);o.geometry.dispose();o.material.dispose()});deco=[]};
+ const pools={ai:[],hu:[],debris:[]};const dummy=new T.Object3D();
+ const discard=(key,now,mult)=>{pools[key].forEach(q=>{q.p0=q.c||q.p1;q.p1=q.p0.map(v=>v*(mult+Math.random()));q.s0=q.cs??q.s1;q.s1=0;q.t0=now+Math.random()*300;q.d=900;pools.debris.push(q)});pools[key]=[]};
+ let rx=.2,ry=0,vy=.0035,drag=null;const el=r.domElement;
+ el.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];ry+=dx*.01;rx=Math.max(-1.5,Math.min(1.5,rx+dy*.01))});
+ const up=()=>drag=null;el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+ el.addEventListener("wheel",e=>{e.preventDefault();cam.position.z=Math.max(2.6,Math.min(14,cam.position.z+e.deltaY*.003))},{passive:false});
+ el.addEventListener("dblclick",()=>{rx=.2;cam.position.z=z0});
+ let z0=5.6;new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();z0=5.6/Math.min(1,Math.max(.3,w/h*1.05));cam.position.z=z0}).observe(box);
+ const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+ let slab=null;
+ function frame(t){requestAnimationFrame(frame);if(!drag&&!red)ry+=vy;g.rotation.set(rx,ry,0);
+  const cnt={};let gi=0;pools.debris=pools.debris.filter(q=>t<q.t0+q.d+30);
+  for(const key of ["ai","hu","debris"])for(const q of pools[key]){const k=Math.max(0,Math.min(1,(t-q.t0)/q.d)),e=ease(k);
+   let x=q.p0[0]+(q.p1[0]-q.p0[0])*e,y=q.p0[1]+(q.p1[1]-q.p0[1])*e,z=q.p0[2]+(q.p1[2]-q.p0[2])*e;const s=q.s0+(q.s1-q.s0)*e;
+   if(q.wob&&!red){x+=Math.sin(t*.0011*q.wob+q.ph)*.012;y+=Math.cos(t*.0009*q.wob+q.ph)*.012}
+   if(slab&&key===slab.key){const a=t*.0004*(q.si%2?1:-1)*(1+q.si*.15);const c=Math.cos(a),sn=Math.sin(a);const nx=x*c-z*sn;z=x*sn+z*c;x=nx}
+   q.c=[x,y,z];q.cs=s;const m=meshes[q.type];const i=cnt[q.type]=(cnt[q.type]||0);cnt[q.type]++;
+   dummy.position.set(x,y,z);dummy.rotation.set(t*.0007*q.rs+q.ph,t*.0005*q.rs,0);dummy.scale.setScalar(Math.max(s,1e-4));dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,q.col)
+   if(s>.002&&gi<CAP*2){gpos[gi*3]=x;gpos[gi*3+1]=y;gpos[gi*3+2]=z;const f=Math.min(1,s/(q.sm||.07))*.55;gcol[gi*3]=q.col.r*f;gcol[gi*3+1]=q.col.g*f;gcol[gi*3+2]=q.col.b*f;gi++}}
+  for(const k in meshes){const m=meshes[k];m.count=cnt[k]||0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+  gp.setDrawRange(0,gi);gp.attributes.position.needsUpdate=true;gp.attributes.color.needsUpdate=true;
+  deco.forEach(o=>{if(o.userData.fade){const k=Math.max(0,Math.min(1,(t-o.userData.fade[0])/o.userData.fade[1]));o.material.opacity=o.userData.op*k}if(o.userData.w)o.rotation.z+=o.userData.w});
+  r.render(sc,cam)}
+ requestAnimationFrame(frame);
+ /* layout helpers */
+ const fib=(i,n)=>{const y=1-2*(i+.5)/n,rad=Math.sqrt(1-y*y),th=i*2.399963;return[Math.cos(th)*rad,y,Math.sin(th)*rad]};
+ function parse(text){const ss=sents(text);const list=[];ss.forEach((s,si)=>words(s).forEach(w=>list.push({w,si})));return{ss,list}}
+ function stable(){ // keep colour updates for one frame after a pool changes
+  [...pools.ai,...pools.hu].forEach(q=>q.dirty=true);setTimeout(()=>[...pools.ai,...pools.hu].forEach(q=>q.dirty=false),400)}
+ function ring(rad,tilt,op,delay,col){const v=[];const n=150,arc=.35+Math.random()*.65,st=Math.random()*6;for(let i=0;i<=n;i++){const a=st+i/n*Math.PI*2*arc;v.push(Math.cos(a)*rad,Math.sin(a)*rad,0)}const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(v,3));const o=new T.Line(geo,new T.LineBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,blending:add}));o.rotation.x=tilt[0];o.rotation.y=tilt[1];o.userData={fade:[performance.now()+delay,800],op,w:(Math.random()-.5)*.01};g.add(o);deco.push(o)}
+ return{
+  input(text){clearDeco();slab=null;const{ss,list}=parse(text);const n=list.length,now=performance.now();const O=new T.Color(0xff9a1f),W=new T.Color(0xffd9a0);
+   discard("ai",now,1.5);pools.ai=list.map((o,i)=>{const p=fib(i,n).map(v=>v*1.25);const tell=AISET.has(o.w.toLowerCase());return{type:"cube",si:o.si,p0:[0,0,0],p1:p,s0:0,s1:tell?.1:.065,sm:.065,t0:now+i*(900/n),d:700,col:tell?W:O,rs:.5,ph:i,wob:0}});
+   discard("hu",now,1.8);
+   for(let i=0;i<7;i++)ring(1.45+i*.05,[Math.PI/2+(Math.random()-.5)*.9,(Math.random()-.5)*.8],.45,900,0xff9a1f);stable();return{s:ss.length,w:n}},
+  breakdown(){const key=pools.hu.length?"hu":"ai";const P=pools[key];const S=Math.max(...P.map(q=>q.si))+1;const now=performance.now();clearDeco();
+   P.forEach(q=>{q.p0=q.c||q.p1;const r=Math.hypot(...q.p0)||1;const sp=(q.si-(S-1)/2)*(2.6/Math.max(S,4));q.p1=[q.p0[0]/r*1.5,sp+(Math.random()-.5)*.06,q.p0[2]/r*1.5];q.s0=q.cs||q.s1;q.t0=now+q.si*70;q.d=900;q.wob=1+Math.random()*2});slab={key}},
+  build(text,seed){clearDeco();const R=mulberry(seed);const{ss,list}=parse(text);const n=list.length,S=ss.length,now=performance.now();slab=null;
+   const L=ss.map(s=>words(s).length||1),mean=L.reduce((a,b)=>a+b,0)/L.length;const ph=[R()*6,R()*6,R()*6,R()*6];const squash=[1+R()*.15,.82+R()*.12,1.1+R()*.2];
+   const src=[...pools.ai,...pools.hu].map(q=>q.c||q.p1);discard("hu",now,1.6);
+   const brain=(i,N,jit)=>{let[x,y,z]=fib(i,N);const f=(1-y)/2*S-.5,i0=Math.max(0,Math.min(S-1,Math.floor(f))),i1=Math.min(S-1,i0+1),t=Math.max(0,Math.min(1,f-i0));const rr=k=>1+Math.max(-.35,Math.min(.45,(L[k]/mean-1)*.35));let r=rr(i0)+(rr(i1)-rr(i0))*t*t*(3-2*t);
+    const nz=Math.sin(3.1*x+ph[0])*Math.sin(2.7*y+ph[1])*Math.sin(3.3*z+ph[2])+.5*Math.sin(7*x+ph[3])*Math.sin(6.3*y+ph[0])*Math.sin(8.1*z+ph[1]);r*=1+.26*nz;r*=1-.16*Math.exp(-(x*x)/.008)*(y>-.35?1:.2);r+=(R()-.5)*jit;const rv=r*.45+.55*(1+.2*nz);return[x*r*squash[0]*1.2,y*rv*squash[1]*1.2,z*r*squash[2]*1.2]};
+   const hueBase=.55+R()*.04;
+   pools.hu=list.map((o,i)=>{const len=o.w.length;let type=len<=3?"tet":len<=6?"oct":len<=9?"ico":"dod";if(R()<.25)type=["tet","oct","ico","dod"][Math.floor(R()*4)];
+    const col=new T.Color().setHSL(hueBase+(o.si%3)*.02+(R()-.5)*.05,.85,.5+R()*.22);const s=.04+Math.min(len,12)*.0055+R()*.03;const from=src.length?src[Math.floor(R()*src.length)]:[0,0,0];
+    return{type,si:o.si,p0:from.slice(),p1:brain(i,n,.08),s0:.01,s1:s,sm:s,t0:now+350+i*(2200/n),d:950,col,rs:.4+R()*1.6,ph:R()*6,wob:.6+R()*2}});
+   discard("ai",now,2);
+   const end=now+350+2200+950;
+   {const v=[];const P=pools.hu.map(q=>q.p1);P.forEach((a,i)=>{const ds=[];P.forEach((b,j)=>{if(j!==i){const d=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(d<.3)ds.push([d,j])}});ds.sort((x,y)=>x[0]-y[0]).slice(0,2).forEach(([,j])=>{if(j>i||R()<.5)v.push(...a,...P[j])})});const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(v,3));const o=new T.LineSegments(geo,new T.LineBasicMaterial({color:new T.Color().setHSL(hueBase,.9,.6),transparent:true,opacity:0,depthWrite:false,blending:add}));o.userData={fade:[end-600,1200],op:.35};g.add(o);deco.push(o)}
+   {const N=1400,p=[],c=[];for(let i=0;i<N;i++){const q=brain(i,N,.05);p.push(...q);const col=new T.Color().setHSL(hueBase+(R()-.5)*.06,.85,.45+R()*.25);c.push(col.r,col.g,col.b)}const geo=new T.BufferGeometry();geo.setAttribute("position",new T.Float32BufferAttribute(p,3));geo.setAttribute("color",new T.Float32BufferAttribute(c,3));const o=new T.Points(geo,new T.PointsMaterial({size:.045,vertexColors:true,map:tex,transparent:true,opacity:0,depthWrite:false,blending:add}));o.userData={fade:[end-300,1500],op:.75};g.add(o);deco.push(o)}
+   stable();return{s:S,w:n,ms:end-now}}
+ }}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const phase=(a,b)=>{$("ph").innerHTML="";$("ph").append(a);const s=document.createElement("span");s.textContent=b;$("ph").append(s)};
+
+/* ---------- flow ---------- */
+let busy=false,lastInput="",timer=null;
+async function run(again){const text=again?lastInput:inp.value.trim();if(busy)return;
+ if(words(text).length<8){st.className="status err";st.textContent="Paste at least a couple of sentences.";return}
+ busy=true;$("go").disabled=$("again").disabled=true;st.className="status";
+ if(!again){lastInput=text;const info=S3?S3.input(text):{s:sents(text).length,w:words(text).length};phase("Reading the original",`${info.s} sentences, ${info.w} words, each word one cube`)}
+ setTimeout(()=>{if(busy&&S3){S3.breakdown();phase(again?"Breaking the last version apart":"Breaking it down",`Pulling the text apart sentence by sentence while Claude rebuilds it`)}},again?50:1300);
+ const t0=Date.now();timer=setInterval(()=>{st.textContent=`Claude is rebuilding the structure... ${Math.round((Date.now()-t0)/1000)}s`},500);
+ try{const res=await fetch("api/humanize",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({text,tone:$("tone").value})});
+  let data;try{data=await res.json()}catch(e){throw new Error(res.status===404?"The humanizer server isn't running here. See README to start it.":"The server sent an unreadable answer.")}
+  if(!res.ok)throw new Error(data.error||("Error "+res.status));
+  clearInterval(timer);st.textContent="";show(data,text);
+  if(S3){const b=S3.build(data.final_text,(Math.random()*2**31)|0);phase("Rebuilt, word by word",`${b.s} sentences, ${b.w} words. Each shape is one word; the next run builds a different one.`)}
+ }catch(e){clearInterval(timer);st.className="status err";st.textContent=e.message||"Something went wrong.";if(S3&&!again)S3.input(text);phase("Stopped","Fix the problem above and try again")}
+ busy=false;$("go").disabled=$("again").disabled=false}
+function bar(label,p,col){return`<span>${label}</span><i><b style="width:${Math.round(p*100)}%;background:${col}"></b></i><em>${Math.round(p*100)}%</em>`}
+function show(d,orig){$("res").classList.remove("hidden");
+ const a=analyse(orig).p,b=analyse(d.final_text).p;$("score").innerHTML=bar("Before",a,"var(--ai)")+bar("After",b,"var(--hu)")+'<span style="grid-column:1/-1;color:var(--mut);font-size:13px">AI-likeness by this site\'s own signal check, not a commercial detector.</span>';
+ $("final").textContent=d.final_text;
+ const v=d.voice||{};$("voice").innerHTML="";[v.register,v.rhythm,...(v.texture||[])].filter(Boolean).forEach(x=>{const c=document.createElement("span");c.className="chip";c.textContent=x;$("voice").append(c)});
+ const bd=$("bd");bd.innerHTML="";(d.breakdown||[]).forEach(x=>{const c=document.createElement("div");c.className="card";
+  const o=document.createElement("div");o.className="o";o.textContent=x.original;const sk=document.createElement("div");sk.className="sk";sk.textContent="Structure: "+x.skeleton;
+  const ch=document.createElement("div");ch.className="chips";(x.tells||[]).forEach(t=>{const s=document.createElement("span");s.className="chip t";s.textContent=t;ch.append(s)});
+  const n=document.createElement("div");n.className="n";n.textContent="→ "+x.rebuilt;const mv=document.createElement("div");mv.className="mv";mv.textContent=x.move;
+  c.append(o,sk);if(x.tells&&x.tells.length)c.append(ch);c.append(n,mv);bd.append(c)})}
+$("f").addEventListener("submit",e=>{e.preventDefault();run(false)});
+$("again").onclick=()=>run(true);
+$("copy").onclick=async e=>{try{await navigator.clipboard.writeText($("final").textContent);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy blocked"}setTimeout(()=>e.target.textContent="Copy",1500)};
+}</script>
+</body>
+</html>

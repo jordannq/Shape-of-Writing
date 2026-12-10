@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape of Writing</title>
+<meta name="claude:search" content="Opens on two spinning holograms over a black void; clicking either opens a holographic explainer on how AI text detectors and AI humanizers work, comparing the statistical shape of machine and human writing. Each paragraph becomes a spinning 3D hologram: AI text is an orange ringed sphere, human text a lumpy blue brain, with flat word-piece walls below. Ends with a working lab that scores pasted text for AI likelihood and rewrites it with a rule-based humanizer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sci-fi lab hologram over a black void; clear explainer underneath.
+   IDEA: masonry. AI prose stacks like machine-cut bricks; human prose like a dry-stone wall.
+   PICTURE: every sentence drawn as a row of word-pieces; row length = sentence length, colour = word type.
+   COLOUR and TYPE: sky #4fb3e8 for machine, orange #ff7a1a for human, ink #10223a; Outfit + Inter.
+   LAYOUT: sky band hero with the two walls, sticky section links, research cards, pattern pairs, lab at the end. */
+:root{color-scheme:dark;--bg:#000;--ink:#e6edf5;--mut:#8b9aac;--line:#1b2532;--card:#080c12;--ai:#ff9a1f;--hu:#3fb6ff;--fn:#243243;--mid:#4f6379;--band:#000}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px}
+p{max-width:68ch;margin:0 0 1em}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#000;color:var(--ink)}.hero p{color:var(--mut);font-size:17px;margin-inline:auto}.hero h1,.hero>.wrap>p{text-align:center;margin-inline:auto;max-width:22ch}.hero>.wrap>p{max-width:68ch}
+.holos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100vh;height:100svh}.hero{position:relative}.hzbtn{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);font:600 15px Outfit,Inter,sans-serif;color:#00121f;background:#3fb6ff;padding:12px 26px;border-radius:99px;text-decoration:none;box-shadow:0 0 24px rgba(63,182,255,.55)}.hzbtn:hover{box-shadow:0 0 36px rgba(63,182,255,.85)}.hzbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}.hero .holo{height:100%;border:0;border-radius:0}.hero .holo canvas{cursor:pointer}.hero .holo:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}.holo{position:relative;height:clamp(340px,56vh,600px);border-radius:18px;overflow:hidden;background:#000;border:1px solid #111a24}.holo canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}.holo canvas:active{cursor:grabbing}.cap{position:absolute;left:16px;bottom:14px;right:16px;pointer-events:none;font:600 15px Outfit,sans-serif;display:flex;justify-content:space-between;gap:10px;text-shadow:0 0 12px #000}.cap span:last-child{font-weight:500;color:var(--mut)}.lab .holo{height:clamp(280px,40vh,420px);margin:12px 0}.hint{text-align:center;font-size:13px;color:var(--mut);margin-top:10px}
+
+.hgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.walls{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wallbox{background:var(--bg);color:var(--ink);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.wallbox .shape{gap:7px}.wallbox .row{height:clamp(14px,2.4vw,24px)}.wallbox{padding:18px}.wallbox b{font:600 14px Outfit,sans-serif;display:block;margin-bottom:8px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{padding:10px 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px}nav a:hover{background:var(--card)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.shape{display:flex;flex-direction:column;gap:4px}
+.row{display:flex;gap:2px;height:13px}.row.flag{outline:2px solid var(--ai);outline-offset:1px;border-radius:3px}
+.pc{border-radius:3px;background:var(--mid);height:100%}.pc.f{background:var(--fn)}.pc.a{background:var(--ai)}.pc.h{background:var(--hu)}.pc.p{background:repeating-linear-gradient(45deg,var(--ai) 0 3px,transparent 3px 6px)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:10px 0 0}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:20px}.card p{font-size:15px}.card .src{font-size:13px;color:var(--mut)}
+.big{font:700 clamp(30px,4vw,44px)/1 Outfit,sans-serif;color:var(--hu);margin-bottom:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.pair>div{background:var(--card);border-radius:14px;padding:16px}.pair q{display:block;font-size:15px;margin:0 0 10px;quotes:none}
+.tag{font:600 13px Outfit,sans-serif;display:inline-block;padding:2px 10px;border-radius:99px;margin-bottom:8px}.tag.ai{background:var(--ai);color:#000}.tag.hu{background:var(--hu);color:#000}
+.pair h3{grid-column:1/-1;margin:8px 0 0}.pair .why{grid-column:1/-1;font-size:15px;color:var(--mut);background:none;padding:0 4px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Outfit,sans-serif}
+.lab{background:var(--card)}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+textarea{width:100%;min-height:260px;font:16px/1.55 Inter,sans-serif;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.out{min-height:260px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);white-space:pre-wrap}.out mark{background:color-mix(in srgb,var(--hu) 30%,transparent);color:inherit;border-radius:3px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,select{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--hu);border-color:var(--hu);color:#000}button.go2{background:var(--ai);border-color:var(--ai);color:#000}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hu);outline-offset:2px}
+.meter{display:flex;align-items:center;gap:16px;margin:10px 0}.dial{font:700 clamp(40px,6vw,60px)/1 Outfit,sans-serif;white-space:nowrap}
+.bar{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--hu),var(--fn) 50%,var(--ai));position:relative;flex:1}.bar span{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:2px;transition:left .5s}
+.sig{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:8px 10px;font-size:14px;align-items:center}.sig .t{height:8px;border-radius:99px;background:var(--fn)}.sig .t i{display:block;height:100%;border-radius:99px;background:var(--ai)}.sig em{font-style:normal;text-align:right;color:var(--mut);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}.changes{font-size:14px;padding-left:1.2em}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}footer li{margin-bottom:4px}
+@media(max-width:820px){.hgrid,.lgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.walls{grid-template-columns:1fr 1fr;gap:8px}.wallbox{padding:10px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar span{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="hero" aria-label="AI writing versus human writing as 3D holograms"><a class="hzbtn" href="humanize.html">Humanize</a><div class="holos">
+   <div class="holo" id="hAI" role="link" tabindex="0" aria-label="AI writing hologram: open the research and lab" title="Open the research and lab"><span id="hAIS" hidden></span></div>
+   <div class="holo" id="hHU" role="link" tabindex="0" aria-label="Human writing hologram: open the humanizer and detector lab" title="Open the humanizer and detector lab"><span id="hHUS" hidden></span></div>
+</div></header>
+<div id="info" hidden>
+<nav class="scroll"><a href="#home">&larr; Back to the shapes</a><a href="#detectors">How detectors work</a><a href="#humanizers">How humanizers work</a><a href="#compare">AI vs human, side by side</a><a href="#patterns">Sentence patterns</a><a href="#lab">Lab: detect &amp; humanize</a><a href="#sources">Sources</a></nav>
+
+<section class="band" id="detectors"><div class="wrap">
+ <h2>Detectors score predictability, variation and habits</h2>
+ <p>A language model writes by picking a likely next word, over and over. That leaves statistical fingerprints. Every detector looks for some mix of the four signals below; the big commercial tools now feed them, and much more, into a trained neural classifier.</p>
+ <div class="grid">
+  <div class="card"><h3>1. Perplexity</h3><p>A scoring model reads the text and asks, word by word, "how surprised am I?" Low surprise everywhere means low perplexity, which leans AI. Early GPTZero ran text through GPT-2 to get a perplexity for every sentence.</p><p class="src">GPTZero, Scribbr</p></div>
+  <div class="card"><h3>2. Burstiness</h3><p>People mix a 4-word sentence with a 40-word one, and their surprise level jumps around. Models stay even. Burstiness is the spread (standard deviation) of sentence-level perplexity or length. Flat = AI-like.</p><p class="src">GPTZero; Desaire et al. 2023</p></div>
+  <div class="card"><h3>3. Probability curvature</h3><p>DetectGPT nudges a passage with small rewrites. Machine text sits on a probability peak, so almost every nudge makes it less likely; human text doesn't. It lifted AUROC on GPT-NeoX news from 0.81 to 0.95. Fast-DetectGPT does the same about 340 times faster, and Binoculars compares two models' views of the text.</p><p class="src">Mitchell et al. 2023; Bao et al. 2023; Hans et al. 2024</p></div>
+  <div class="card"><h3>4. Stylometry</h3><p>Classic author-ID features: type-token ratio, rare-word rate, sentence length, punctuation, function-word use. StyloAI built a detector from 31 such features. They help, but transfer poorly between models and topics.</p><p class="src">Opara 2024 (StyloAI); Fröhling &amp; Zubiaga 2021</p></div>
+  <div class="card"><h3>5. Trained classifiers</h3><p>GPTZero (since autumn 2023), Turnitin, Originality and Pangram fine-tune transformers on millions of labelled human and AI samples. Pangram retrains on the examples it gets wrong ("hard negative mining") and adds humanized text to its training data.</p><p class="src">GPTZero; Pangram / DAMAGE 2025</p></div>
+  <div class="card"><h3>6. Watermarks</h3><p>The model itself can sign its output: it quietly favours a secret "green list" of words, and a detector counts green words. Google's SynthID Text does a version of this. Light edits survive; a full rewrite or a translation mostly erases it.</p><p class="src">Kirchenbauer et al. 2023; Google SynthID</p></div>
+ </div>
+ <h3 style="margin-top:32px">How well it works</h3>
+ <div class="grid">
+  <div class="card"><div class="big">61%</div><p>of TOEFL essays by non-native English writers were flagged as AI by seven detectors in a Stanford study; essays by US-born eighth graders were judged almost perfectly. Simpler vocabulary looks "predictable".</p><p class="src">Liang et al. 2023, Patterns</p></div>
+  <div class="card"><div class="big">~4%</div><p>Turnitin's own sentence-level false positive rate. Its document-level rate is under 1%, and it hides scores between 1% and 19% because they're unreliable.</p><p class="src">Turnitin</p></div>
+  <div class="card"><div class="big">July 2023</div><p>OpenAI withdrew its own AI text classifier because of low accuracy.</p><p class="src">OpenAI via GPTZero / Wikipedia</p></div>
+  <div class="card"><div class="big">2&times;</div><p>Em dashes in web text roughly doubled after ChatGPT, from 5.79 to 11.19 per 10,000 words between January 2023 and January 2026. Words like "delve" spiked too, so people now write a bit like the models.</p><p class="src">Pew Research; Yakura et al. 2024</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="humanizers" style="background:var(--card)"><div class="wrap">
+ <h2>Humanizers reshape the text until the signals blur</h2>
+ <p>A humanizer is a rewriter aimed at the detector's signals, not the reader. They work at three levels, from crude to clever.</p>
+ <table class="stack"><thead><tr><th>Level</th><th>What it does</th><th>Signal it attacks</th><th>Does it hold up?</th></tr></thead><tbody>
+  <tr><td>Word by word</td><td>Swaps flagged words ("delve", "crucial", "tapestry") for plain or rarer synonyms; adds contractions; sometimes adds deliberate typos.</td><td>Perplexity, AI-vocabulary lists</td><td>Weak. Synonym splits are part of the RAID benchmark, and trained classifiers catch most of them. Odd synonyms also make text read badly.</td></tr>
+  <tr><td>Sentence by sentence</td><td>Splits long sentences, merges short ones, reorders clauses, removes stock openers and closers, turns em dashes into commas.</td><td>Burstiness, stylometry, phrase patterns</td><td>Moderate. It changes the shape the way a human editor would, which is also the only version that makes the writing better.</td></tr>
+  <tr><td>Whole passage</td><td>A second model paraphrases everything. DIPPER (Google Research) controls how much order and wording change. "Adversarial paraphrasing" picks each next word by asking a detector which one scores most human.</td><td>All of them, including watermarks</td><td>Strong against older detectors, so a whole industry of humanizer tools followed. Defences: retrieval of past outputs, and training on humanized text (Pangram stayed accurate against StealthGPT in an NBER study).</td></tr>
+  <tr><td>Character tricks</td><td>Swaps Latin letters for identical-looking Cyrillic ones (homoglyphs), inserts zero-width spaces or an extra space before commas.</td><td>The tokenizer itself</td><td>Fools some detectors completely (SilverSpeak drove scores to chance), but it is trivially caught by checking for hidden characters, and is treated as proof of tampering. The lab below flags it.</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+ <h2>Same topic, two writers, two shapes</h2>
+ <p>Both paragraphs describe working from home. Each row is one sentence; each piece is one word, sized by word length.</p>
+ <div class="pair">
+  <div><span class="tag ai">AI-written</span><q id="cmpAIt"></q><div class="shape" id="cmpAI"></div><div id="cmpAIs" class="note"></div></div>
+  <div><span class="tag hu">Human-written</span><q id="cmpHUt"></q><div class="shape" id="cmpHU"></div><div id="cmpHUs" class="note"></div></div>
+ </div>
+ <div class="legend"><span><i style="background:var(--ai)"></i>stock AI word</span><span><i style="background:repeating-linear-gradient(45deg,var(--ai) 0 3px,transparent 3px 6px)"></i>part of a stock AI phrase</span><span><i style="background:var(--hu)"></i>specific detail (name, number, rare word)</span><span><i style="background:var(--mid)"></i>content word</span><span><i style="background:var(--fn)"></i>function word</span><span><i style="outline:2px solid var(--ai)"></i>sentence with a structural tell</span></div>
+ <h3 style="margin-top:32px">Trait by trait</h3>
+ <table class="stack"><thead><tr><th>Trait</th><th>AI tends to</th><th>People tend to</th></tr></thead><tbody id="traits"></tbody></table>
+</div></section>
+
+<section class="band" id="patterns" style="background:var(--card)"><div class="wrap">
+ <h2>Sentence patterns, before and after</h2>
+ <p>These are the structural habits that survive model updates, taken from Wikipedia's "Signs of AI writing" guide and linguistic studies. Each pair shows the AI shape and a human rewrite of the same point.</p>
+ <div id="pairs"></div>
+</div></section>
+
+<section class="band lab" id="lab"><div class="wrap">
+ <h2>Lab: score it, then reshape it</h2>
+ <p>Paste text and run the detector. It measures the same kinds of signals described above, in your browser, with no data sent anywhere. Then humanize it and score the result.</p>
+ <div class="ctl"><button class="go2" id="bDetect">Detect</button><button class="go" id="bHuman">Humanize</button>
+  <select id="lvl" aria-label="Rewrite strength"><option value="1">Light: words only</option><option value="2" selected>Medium: words and phrases</option><option value="3">Strong: reshape sentences</option></select>
+  <button id="bSample">Load AI sample</button><button id="bCopy">Copy result</button><button id="bUse">Use result as input</button><span class="note" id="cnt"></span></div>
+ <div class="lgrid">
+  <div><textarea id="inp" aria-label="Text to analyse"></textarea>
+   <div class="meter"><div class="dial" id="dIn">--</div><div style="flex:1"><div class="note">AI likelihood, input</div><div class="bar"><span id="kIn" style="left:50%"></span></div></div></div>
+   <div class="holo" id="hIn"><div class="cap"><span>Your text</span><span id="hInS"></span></div></div><div class="shape" id="shIn"></div><div class="sig" id="sigIn" style="margin-top:14px"></div></div>
+  <div><div class="out" id="out" aria-live="polite"><span class="note">The humanized version shows here, with changed sentences highlighted.</span></div>
+   <div class="meter"><div class="dial" id="dOut">--</div><div style="flex:1"><div class="note">AI likelihood, output</div><div class="bar"><span id="kOut" style="left:50%"></span></div></div></div>
+   <div class="holo" id="hOut"><div class="cap"><span>Humanized</span><span id="hOutS"></span></div></div><div class="shape" id="shOut"></div><ul class="changes" id="chg"></ul></div>
+ </div>
+ <p class="note">The score is a transparent heuristic, not a trained classifier: treat it as a mirror of the signals, not a verdict. Real detectors disagree with each other and misfire on plain or non-native writing. The humanizer makes the edits a careful human editor would; it won't invent facts, and for graded work, your own draft and voice are what count.</p>
+</div></section>
+
+<footer class="band" id="sources"><div class="wrap"><h3>Sources</h3><ul id="src"></ul></div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const AIW="delve delves delving tapestry testament pivotal crucial vibrant intricate intricacies meticulous meticulously showcase showcases showcasing underscore underscores underscoring robust seamless seamlessly leverage leveraging foster fostering garner enhance enhancing landscape realm myriad navigate navigating embark harness unlock elevate transformative paramount furthermore moreover additionally comprehensive multifaceted nuanced innovative dynamic holistic synergy streamline enduring bolster interplay noteworthy commendable utilize facilitate endeavor ever-evolving game-changer cutting-edge".split(" ");
+const AISET=new Set(AIW);
+const FN=new Set("a an the and or but so of to in on at by for with from as is are was were be been it its this that these those i you we they he she my our your their not no do does did have has had can will would should could just than then there here if when what which who how all any some more most very also into about up out over".split(" "));
+const PHR=[/\bnot (just|only|merely)\b[^.]*\bbut\b/i,/\b(it|this|that)('s| is) not [^.]+[,;—–] ?(it|this|that)('s| is)\b/i,/\bin today's [\w\s-]*world\b/i,/\bit('s| is) (important|worth|crucial) (to note|noting)\b/i,/\bplays? a (crucial|key|pivotal|vital) role\b/i,/\b(serves|stands) as\b/i,/\ba testament to\b/i,/\brich tapestry\b/i,/^(in conclusion|overall|ultimately|in summary),/i,/\b(let's|let us) (dive|delve|explore)\b/i,/\bwhether you're\b/i,/\bnavigat(e|ing) the (complexities|challenges)\b/i,/\bhere's (the thing|what you need)\b/i,/\bi hope this helps\b|\blet me know if\b|\bfeel free to\b|^(certainly|of course|great question)\b/i,/\bthe (real|key) (question|takeaway|win)\b/i];
+const TRANS=/^(additionally|moreover|furthermore|overall|in conclusion|ultimately|importantly|notably|in summary|consequently|however),/i;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sents=t=>t.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+(?=["'(A-Z0-9])/).filter(s=>/\w/.test(s));
+const words=s=>s.match(/[A-Za-z0-9'’-]+/g)||[];
+const clamp=x=>Math.max(0,Math.min(1,x));
+function wtype(w,i){const l=w.toLowerCase().replace(/[’']s$/,"");if(AISET.has(l))return"a";if(FN.has(l))return"f";if(/\d/.test(w)||(i>0&&/^[A-Z]/.test(w)&&l!=="i")||w.length>=10)return"h";return""}
+function phraseHit(s){return PHR.some(r=>r.test(s))||TRANS.test(s)}
+function shape(el,text){const ss=sents(text);const mx=Math.max(20,...ss.map(s=>words(s).length));
+ el.innerHTML=ss.map(s=>{const ws=words(s);let ph=new Set();
+  PHR.forEach(r=>{const m=s.match(r);if(m){const pw=words(m[0]).map(x=>x.toLowerCase());ws.forEach((w,i)=>{if(pw.includes(w.toLowerCase()))ph.add(i)})}});
+  const tm=s.match(TRANS);if(tm)words(tm[0]).forEach((_,i)=>ph.add(i));
+  return`<div class="row${phraseHit(s)?" flag":""}" style="width:${Math.max(6,ws.length/mx*100)}%" title="${esc(s)}">${ws.map((w,i)=>{let t=wtype(w,i);if(ph.has(i)&&t!=="a")t="p";return`<span class="pc ${t}" style="flex:${Math.max(2,w.length)}"></span>`}).join("")}</div>`}).join("")}
+function analyse(text){const ss=sents(text),ws=words(text),n=ws.length||1;const L=ss.map(s=>words(s).length);const m=L.reduce((a,b)=>a+b,0)/(L.length||1);const sd=Math.sqrt(L.reduce((a,b)=>a+(b-m)**2,0)/(L.length||1));const cv=m?sd/m:0;
+ const aiw=ws.filter(w=>AISET.has(w.toLowerCase())).length/n*100;
+ const ph=ss.filter(phraseHit).length/(ss.length||1);
+ const dash=(text.match(/—|–| -- /g)||[]).length/n*100;
+ const con=(text.match(/\b\w+(n't|'re|'s|'ll|'ve|'m|'d|’re|’s|n’t|’ll|’ve|’m)\b/gi)||[]).length/n*100;
+ const spec=ws.filter((w,i)=>/\d/.test(w)).length/n*100+ss.reduce((a,s)=>a+words(s).slice(1).filter(w=>/^[A-Z][a-z]/.test(w)&&w!=="I").length,0)/n*100;
+ const tri=(text.match(/\b\w+, \w+(?: \w+)?,? and \w+/g)||[]).length/(ss.length||1);
+ const hid=(text.match(/[​-‍⁠﻿]|[Ѐ-ӿ](?=[a-z])|(?<=[a-z])[Ѐ-ӿ]| ,/g)||[]).length;
+ const S=[["Even sentence length",clamp((0.62-cv)/0.42),`cv ${cv.toFixed(2)}`,.24],["Stock AI words",clamp(aiw/2.2),`${aiw.toFixed(1)}/100w`,.2],["Stock phrases & openers",clamp(ph/0.35),`${Math.round(ph*100)}% sent.`,.2],["Few contractions",clamp((1.6-con)/1.6),`${con.toFixed(1)}/100w`,.1],["Dash habit",clamp(dash/0.8),`${dash.toFixed(1)}/100w`,.08],["Few specifics",clamp((3-spec)/3),`${spec.toFixed(1)}/100w`,.1],["Lists of three",clamp(tri/0.3),`${tri.toFixed(2)}/sent.`,.08]];
+ let p=S.reduce((a,s)=>a+s[1]*s[3],0);p=1/(1+Math.exp(-9*(p-0.42)));
+ return{p,S,n:ws.length,ss:ss.length,cv,hid,m}}
+function showScore(r,dial,knob,sig){dial.textContent=r.n<25?"--":Math.round(r.p*100)+"%";knob.style.left=`calc(${(r.n<25?.5:r.p)*100}% - 2px)`;
+ if(sig)sig.innerHTML=(r.n<25?`<div class="note" style="grid-column:1/-1">Add at least 25 words for a score.</div>`:"")+r.S.map(s=>`<span>${s[0]}</span><span class="t"><i style="width:${Math.round(s[1]*100)}%"></i></span><em>${s[2]}</em>`).join("")+(r.hid?`<div style="grid-column:1/-1;color:var(--hu);font-weight:600">${r.hid} hidden or look-alike characters found: a sign of a character-trick humanizer.</div>`:"")}
+/* humanizer */
+const WMAP={delve:"dig",delves:"digs",delving:"digging",pivotal:"major",crucial:"important",vibrant:"lively",intricate:"detailed",intricacies:"details",meticulous:"careful",meticulously:"carefully",showcase:"show",showcases:"shows",showcasing:"showing",underscore:"show",underscores:"shows",underscoring:"showing",robust:"solid",seamless:"smooth",seamlessly:"smoothly",leverage:"use",leveraging:"using",foster:"build",fostering:"building",garner:"get",enhance:"improve",enhancing:"improving",realm:"area",myriad:"lots of",embark:"start",harness:"use",unlock:"open up",elevate:"raise",transformative:"big",paramount:"most important",comprehensive:"full",multifaceted:"complex",holistic:"whole",streamline:"simplify",bolster:"support",utilize:"use",utilizes:"uses",facilitate:"help",endeavor:"effort",noteworthy:"worth noting",commendable:"good",innovative:"new",enduring:"lasting",landscape:"field",numerous:"many",commence:"start",additionally:"also",boasts:"has"};
+const PMAP=[[/\bdelve into\b/gi,"look at"],[/\bin today's [\w\s-]*?world,?\s*/gi,""],[/\bit(?:'s| is) (?:important|worth|crucial) (?:to note|noting) that\s*/gi,""],[/\bplays? a (?:crucial|key|pivotal|vital|significant) role in\b/gi,"matters for"],[/\bserves as\b/gi,"is"],[/\bstands as\b/gi,"is"],[/\ba testament to\b/gi,"proof of"],[/\ba rich tapestry of\b/gi,"a mix of"],[/\btapestry\b/gi,"mix"],[/\bin order to\b/gi,"to"],[/\bnavigat(?:e|ing) the (?:complexities|challenges) of\b/gi,"dealing with"],[/\ba (?:wide|diverse) (?:range|array|variety) of\b/gi,"lots of"],[/\bdue to the fact that\b/gi,"because"],[/\bat the end of the day,?\s*/gi,""],[/\bwhether you're [^,]+, /gi,""],[/\bever-evolving\b/gi,"changing"],[/\bcutting-edge\b/gi,"new"],[/\bgame-changer\b/gi,"big change"]];
+const CON=[[/\bdo not\b/g,"don't"],[/\bdoes not\b/g,"doesn't"],[/\bis not\b/g,"isn't"],[/\bare not\b/g,"aren't"],[/\bcannot\b/g,"can't"],[/\bwill not\b/g,"won't"],[/\bwould not\b/g,"wouldn't"],[/\bshould not\b/g,"shouldn't"],[/\bhave not\b/g,"haven't"],[/\bit is\b/g,"it's"],[/\bIt is\b/g,"It's"],[/\bthat is\b/g,"that's"],[/\byou are\b/g,"you're"],[/\bwe are\b/g,"we're"],[/\bthey are\b/g,"they're"],[/\bI am\b/g,"I'm"],[/\bthere is\b/g,"there's"],[/\bThere is\b/g,"There's"],[/\blet us\b/g,"let's"]];
+const cap=s=>s.replace(/^(\W*)([a-z])/,(a,b,c)=>b+c.toUpperCase());
+const keepCase=(o,r)=>/^[A-Z]/.test(o)?r[0].toUpperCase()+r.slice(1):r;
+function humanize(text,lvl){const log=new Set();const paras=text.replace(/[​-‍⁠﻿]/g,"").replace(/ ,/g,",").split(/\n\s*\n/);
+ const outP=paras.map(pa=>{let ss=sents(pa);
+  ss=ss.filter(s=>{if(/^(certainly|of course|great question|absolutely)[!,.]/i.test(s)||/\b(i hope this helps|let me know if|feel free to)\b/i.test(s)){log.add("Removed chatbot greeting or sign-off");return false}return true});
+  ss=ss.map(s=>{const o=s;
+   if(lvl>=2){
+    PMAP.forEach(([r,v])=>{if(r.test(s)){log.add("Rewrote stock AI phrases");s=s.replace(r,v)}});
+    if(TRANS.test(s)&&!/^however/i.test(s)){s=s.replace(TRANS,"").trim();log.add("Dropped stock transitions (Moreover, Additionally...)")}
+    const nb=s.replace(/\bnot (?:just|only|merely) ([^,;.]+?),? but also /i,"$1 and ").replace(/\bnot (?:just|only|merely) [^,;.]+?,? but /i,"");if(nb!==s){s=nb;log.add("Flattened not-just-X-but-Y contrasts")}
+    const ix=s.replace(/\b(It|This|That)(?:'s| is) not [^.;—–]+?[,;—–]+ ?(?:it|this|that)(?:'s| is) /i,"$1's ");if(ix!==s){s=ix;log.add("Flattened not-just-X-but-Y contrasts")}
+    if(/\s?[—–]\s?| -- /.test(s)){s=s.replace(/\s?[—–]\s?| -- /g,", ");log.add("Replaced em dashes with commas")}
+    CON.forEach(([r,v])=>{if(r.test(s)){s=s.replace(r,v);log.add("Added contractions")}});
+    }
+   s=s.replace(/[A-Za-z-]+/g,w=>{const r=WMAP[w.toLowerCase()];if(r){log.add("Swapped stock AI words for plain ones");return keepCase(w,r)}return w});
+   {s=s.replace(/\ba lots of\b/gi,"lots of").replace(/,\s*,/g,",").replace(/\s{2,}/g," ").replace(/\s+([,.!?])/g,"$1");}
+   s=cap(s.trim());return s});
+  if(lvl>=3){const r=[];ss.forEach(s=>{const n=words(s).length;if(n>=13){const m=s.match(/^(.{20,}?), (and|but|so|which|while) (.{15,})$/);if(m){const head=m[1]+".";const tail=m[2]==="which"?"That "+m[3]:cap(m[2]+" "+m[3]);r.push(head,tail);log.add("Split long sentences to vary rhythm");return}}r.push(s)});ss=r;
+   const last=ss[ss.length-1];if(ss.length>2&&last&&/^(this|that|these) (shows|highlights|demonstrates|proves|is why|matters)|^(in the end|that's the real)/i.test(last)){ss.pop();log.add("Cut a closing line that repeated the point")}
+   ss=ss.map(s=>{if(/^However, /.test(s)){log.add("Swapped formal connectors for plain ones");return "But "+s.slice(9)}return s});
+   const r2=[];for(let i=0;i<ss.length;i++){const a=ss[i],b=ss[i+1];if(b&&!/[?!]$/.test(a)&&((words(a).length<=8&&words(b).length<=8&&words(a).length>=3&&i%3===0)||(/^(It|This|They) /.test(b)&&words(a).length>=8&&words(a).length+words(b).length<=34&&!/,/.test(b)))){r2.push(a.replace(/\.$/,"")+", and "+b.replace(/^(\W*)([A-Z])(?=[a-z])/,(x,p,c)=>p+c.toLowerCase()));log.add("Joined sentences that belong together");i++}else r2.push(a)}ss=r2}
+  return ss});
+ return{text:outP.map(p=>p.join(" ")).join("\n\n"),paras:outP,log:[...log]}}
+/* 3D hologram: each sentence is a latitude band; band radius follows sentence length; word points glow, stock AI words flare. */
+function seed(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353),h=h<<13|h>>>19;return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+let GLOW=null;function glowTex(){if(GLOW)return GLOW;const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,"rgba(255,255,255,1)");r.addColorStop(.22,"rgba(255,255,255,.7)");r.addColorStop(.5,"rgba(255,255,255,.15)");r.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=r;g.fillRect(0,0,64,64);return GLOW=new THREE.CanvasTexture(c)}
+const BLUE=[0.25,0.71,1],ORANGE=[1,0.6,0.1];
+class Holo{constructor(box){const T=THREE;this.box=box;this.r=new T.WebGLRenderer({antialias:true});this.r.setClearColor(0,1);this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));box.prepend(this.r.domElement);
+ this.s=new T.Scene();this.c=new T.PerspectiveCamera(42,1,.1,100);this.c.position.z=5.3;this.g=new T.Group();this.s.add(this.g);this.spin=[];
+ const dp=[],R=seed("void");for(let i=0;i<500;i++){const v=new T.Vector3(R()-.5,R()-.5,R()-.5).normalize().multiplyScalar(6+R()*14);dp.push(v.x,v.y,v.z)}
+ const dg=new T.BufferGeometry();dg.setAttribute("position",new T.Float32BufferAttribute(dp,3));this.s.add(new T.Points(dg,new T.PointsMaterial({size:.05,color:0x6b7c90,transparent:true,opacity:.5,map:glowTex(),depthWrite:false,blending:T.AdditiveBlending})));
+ this.rx=.25;this.ry=0;this.vy=.004;let drag=null;const el=this.r.domElement;el.style.touchAction="pan-y";
+ el.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];this.d0=[e.clientX,e.clientY,performance.now()];el.setPointerCapture(e.pointerId);this.vy=0});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];this.ry+=dx*.01;this.rx=Math.max(-1.5,Math.min(1.5,this.rx+dy*.01));this.vy=dx*.0006});
+ const up=e=>{if(this.onclick&&this.d0&&e.type==="pointerup"&&Math.hypot(e.clientX-this.d0[0],e.clientY-this.d0[1])<6&&performance.now()-this.d0[2]<500)this.onclick();drag=null;if(Math.abs(this.vy)<.002)this.vy=.004*Math.sign(this.vy||1)};el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);
+ el.addEventListener("wheel",e=>{e.preventDefault();this.c.position.z=Math.max(2.6,Math.min(26,this.c.position.z+e.deltaY*.003))},{passive:false});
+ el.addEventListener("dblclick",()=>{this.c.position.z=this.z0||5.3;this.rx=.25});
+ this.ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;this.r.setSize(w,h,false);this.c.aspect=w/h;this.z0=5.3/Math.min(1,Math.max(.22,w/h*.95));this.c.position.z=this.z0;this.c.updateProjectionMatrix()});this.ro.observe(box);
+ this.vis=true;this.io=new IntersectionObserver(es=>{this.vis=es[0].isIntersecting});this.io.observe(box);
+ const red=matchMedia("(prefers-reduced-motion: reduce)").matches;if(red)this.vy=0;
+ const loop=t=>{requestAnimationFrame(loop);if(!this.vis)return;if(!drag)this.ry+=this.vy;this.g.rotation.set(this.rx,this.ry,0);const k=t*.001;
+  this.spin.forEach((o,i)=>{o.rotation.z+=o.userData.w;o.rotation.x=o.userData.tx+Math.sin(k*.4+i)*.05});
+  if(this.pm){this.pm.size=this.ps*(1+.12*Math.sin(k*2.2));this.lm.opacity=this.lo*(.75+.25*Math.sin(k*1.3))}
+  this.r.render(this.s,this.c)};requestAnimationFrame(loop)}
+ build(text,p){const T=THREE;this.g.children.slice().forEach(o=>{this.g.remove(o);o.geometry&&o.geometry.dispose();o.material&&o.material.dispose()});this.spin=[];
+  const ss=sents(text);const S=Math.max(1,ss.length);const W=ss.map(words);const L=W.map(w=>w.length||1);const mean=L.reduce((a,b)=>a+b,0)/L.length||1;
+  const rr=L.map(l=>1+Math.max(-.45,Math.min(.6,(l/mean-1)*.32)));const R=seed(text||"x");const h=1-p;
+  const col=BLUE.map((b,i)=>b+(ORANGE[i]-b)*p);const s1=R()*6,s2=R()*6,s3=R()*6;
+  const N=2300,P=[],C=[],A=[],AC=[],band=new Array(S).fill(0);const pts=[];
+  for(let k=0;k<N;k++){let y=1-2*(k+.5)/N;const rad=Math.sqrt(1-y*y),th=k*2.399963;let x=Math.cos(th)*rad,z=Math.sin(th)*rad;
+   const f=(1-y)/2*S-.5,i0=Math.max(0,Math.min(S-1,Math.floor(f))),i1=Math.min(S-1,i0+1),t=Math.max(0,Math.min(1,f-i0)),sm=t*t*(3-2*t);let r=rr[i0]+(rr[i1]-rr[i0])*sm;
+   const n=Math.sin(3.1*x+s1)*Math.sin(2.7*y+s2)*Math.sin(3.3*z+s3)+.55*Math.sin(7.3*x+s2)*Math.sin(6.1*y+s3)*Math.sin(8.2*z+s1);
+   r*=1+h*.26*n;r*=1-h*.18*Math.exp(-(x*x)/.008)*(y>-.35?1:.2);r+=(R()-.5)*.05*h;
+   const rv=r*.4+.6*(1+h*.2*n);let px=x*r*(1+h*.05),py=y*rv*(1-h*.08),pz=z*r*(1+h*.25);
+   if(p>.5){const q=(p-.5)*2;const fy=Math.round(py*S*1.2)/(S*1.2);py+= (fy-py)*q*.3}
+   const b=Math.max(0,Math.min(S-1,Math.floor((1-y)/2*S)));const ws=W[b]||[];const w=ws.length?ws[band[b]++%ws.length]:"";
+   const br=.6+R()*.4+.25*h;pts.push([px,py,pz]);
+   if(w&&AISET.has(w.toLowerCase())){A.push(px,py,pz);AC.push(1,.75,.4)}else{P.push(px,py,pz);C.push(col[0]*br,col[1]*br,col[2]*br)}}
+  const mk=(arr,cs,size,op)=>{const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(arr,3));g.setAttribute("color",new T.Float32BufferAttribute(cs,3));const m=new T.PointsMaterial({size,vertexColors:true,map:glowTex(),transparent:true,opacity:op,depthWrite:false,blending:T.AdditiveBlending});const o=new T.Points(g,m);this.g.add(o);return m};
+  const sz=.065+.03*h;this.pm=mk(P,C,sz,1);this.ps=sz;if(A.length)mk(A,AC,.2,1);
+  const I=[],IC=[];for(let k=0;k<500;k++){const v=new T.Vector3(R()-.5,R()-.5,R()-.5).normalize().multiplyScalar(.15+R()*.6);I.push(v.x,v.y*(1-h*.1),v.z*(1+h*.2));IC.push(col[0]*.6,col[1]*.6,col[2]*.6)}mk(I,IC,.045,.7);
+  const seg=[];const grid=new Map();const key=(a,b,c)=>a+","+b+","+c;const cs=.16;
+  pts.forEach((q,i)=>{const kk=key(Math.floor(q[0]/cs),Math.floor(q[1]/cs),Math.floor(q[2]/cs));(grid.get(kk)||grid.set(kk,[]).get(kk)).push(i)});
+  pts.forEach((q,i)=>{const gx=Math.floor(q[0]/cs),gy=Math.floor(q[1]/cs),gz=Math.floor(q[2]/cs);let c=0;
+   for(let a=-1;a<=1&&c<2;a++)for(let b=-1;b<=1&&c<2;b++)for(let d=-1;d<=1&&c<2;d++){const l=grid.get(key(gx+a,gy+b,gz+d));if(!l)continue;for(const j of l){if(j<=i||c>=2)continue;const o=pts[j];if((o[0]-q[0])**2+(o[1]-q[1])**2+(o[2]-q[2])**2<cs*cs){seg.push(...q,...o);c++}}}
+   if(h>.3&&R()<.02*h){const o=pts[Math.floor(R()*pts.length)];seg.push(...q,...o)}});
+  const lg=new T.BufferGeometry();lg.setAttribute("position",new T.Float32BufferAttribute(seg,3));this.lm=new T.LineBasicMaterial({color:new T.Color(...col),transparent:true,opacity:.28,depthWrite:false,blending:T.AdditiveBlending});this.lo=.28;this.g.add(new T.LineSegments(lg,this.lm));
+  const ring=(rad,tx,tz,op,arc,w)=>{const v=[];const n=160;const st=R()*6;for(let i=0;i<=n;i++){const a=st+i/n*Math.PI*2*arc;v.push(Math.cos(a)*rad,Math.sin(a)*rad,0)}const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));const o=new T.Line(g,new T.LineBasicMaterial({color:new T.Color(...col),transparent:true,opacity:op,depthWrite:false,blending:T.AdditiveBlending}));o.rotation.x=tx;o.rotation.y=tz;o.userData={w,tx};this.g.add(o);this.spin.push(o)};
+  if(p>.15){const nr=Math.round(4+p*10);for(let i=0;i<nr;i++)ring(1.3+i*.045+R()*.05,Math.PI/2+(R()-.5)*1.6*p,(R()-.5)*1.2,.25+.5*p,.25+R()*.75,(R()-.5)*.02);
+   for(let b=1;b<S;b++){const y=1-2*b/S;const rad=Math.sqrt(1-y*y)*((rr[b-1]+rr[b])/2)*1.04;const v=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;v.push(Math.cos(a)*rad,y*1.02,Math.sin(a)*rad)}const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));this.g.add(new T.Line(g,new T.LineBasicMaterial({color:new T.Color(...col),transparent:true,opacity:.35*p,depthWrite:false,blending:T.AdditiveBlending})))}}
+  if(h>.15){const v=[];const nt=Math.round(40*h);for(let i=0;i<nt;i++){let q=pts[Math.floor(R()*pts.length)].slice();let d=[q[0],q[1],q[2]];for(let s=0;s<9;s++){const nq=[q[0]+d[0]*.07+(R()-.5)*.09,q[1]+d[1]*.07+(R()-.5)*.09,q[2]+d[2]*.07+(R()-.5)*.09];v.push(...q,...nq);q=nq}}
+   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));this.g.add(new T.LineSegments(g,new T.LineBasicMaterial({color:new T.Color(...col),transparent:true,opacity:.22*h,depthWrite:false,blending:T.AdditiveBlending})))}
+ }}
+
+/* content */
+const AI_P="In today's fast-paced world, remote work has become a pivotal part of the modern professional landscape. It offers employees flexibility, autonomy, and a better work-life balance. Additionally, it allows companies to leverage talent from a diverse array of locations. However, it is important to note that remote work also presents unique challenges. Communication can become fragmented, and team cohesion may suffer as a result. Ultimately, remote work is not just a trend, but a transformative shift that underscores the evolving nature of work.";
+const HU_P="I've worked from my kitchen table since March 2020. Honestly the best part is the 40 minutes I don't spend on the M14 bus anymore. The worst part is that Slack never really closes. My manager, Priya, started blocking off Friday afternoons as no-meeting time, which helped more than any of the wellness webinars HR kept sending. Do I miss the office? Some days. Mostly I miss the free coffee.";
+const TRAITS=[["Sentence length","Stays in a tight band, often 15 to 25 words","Swings from 3 words to 40"],["Word choice","Safe, high-probability words; favourites like delve, pivotal, landscape","Plain words mixed with odd, specific ones"],["Specifics","General claims that fit any reader","Names, numbers, places, dates, personal details"],["Structure","Topic sentence, three supports, summary closer","Starts mid-thought, digresses, ends abruptly"],["Contrast","Not just X, but Y; it's not X, it's Y","States the point directly"],["Lists","Ideas arrive in threes","Two, four, or one item, as needed"],["Transitions","Additionally, Moreover, Furthermore, Ultimately","And, but, so, or nothing"],["Punctuation","Em dashes everywhere, tidy commas","Parentheses, questions, fragments, the odd mistake"],["Tone","Even, positive, balanced on both sides","Opinionated, uncertain, funny or annoyed"],["Contractions","Fewer in formal registers","Frequent: don't, it's, I've"],["Predictability","Low perplexity on most words","Surprising words scattered throughout"]];
+const PAIRS=[["Not X but Y","It's not just a tool, it's a whole new way of thinking about productivity.","The tool cut my weekly reporting from two hours to twenty minutes.","The negative half denies something nobody said, just to make the second half sound bigger."],["Inflated significance","The founding of the library in 1987 marked a pivotal moment, underscoring the town's enduring commitment to education.","The town opened its library in 1987, in the old feed store on Main Street.","Ordinary facts get dressed up as legacy and turning points."],["Forced triad","The festival offers innovation, inspiration, and unforgettable experiences for attendees of all ages.","There's a pie contest, a bad cover band, and nowhere to park.","Threes sound complete, so models use them whether the meaning has three parts or not."],["Stock transition","Moreover, the new policy enhances transparency. Furthermore, it fosters collaboration.","The new policy puts every budget online, so teams stopped arguing about who got what.","Sentence-initial connectors are a strong statistical tell and add no information."],["One-line closer","Caching reduces repeated work and speeds up the app. That is the real win.","Caching cut our page load from 3.1 seconds to 0.8.","A short line restating the point asks for a pause without adding a fact."],["Even rhythm","The team reviewed the data carefully. The results showed a clear trend. The findings support further investment.","We checked the numbers twice. Sales doubled. Nobody saw that coming, least of all finance, who'd budgeted for a 5% bump.","Equal sentences give a flat wall; real writing mixes very short and long."],["Chatbot residue","Great question! Here is an overview of the topic. I hope this helps!","The bridge closed in 1974 after a barge hit its second pier.","Greetings and offers left in text that should stand alone are the clearest sign of all."]];
+const SRC=[["GPTZero: perplexity and burstiness","https://gptzero.me/news/perplexity-and-burstiness-what-is-it/"],["GPTZero: how AI detectors work","https://gptzero.me/news/how-ai-detectors-work/"],["Scribbr: how do AI detectors work","https://www.scribbr.com/ai-tools/ai-detector/how-do-ai-detectors-work/"],["Mitchell et al., DetectGPT (arXiv 2301.11305)","https://arxiv.org/abs/2301.11305v2"],["Bao et al., Fast-DetectGPT (arXiv 2310.05130)","https://arxiv.org/abs/2310.05130"],["Hans et al., Binoculars (arXiv 2401.12070)","https://arxiv.org/abs/2401.12070v3"],["Opara, StyloAI (arXiv 2405.10129)","https://arxiv.org/abs/2405.10129"],["Factors influencing detectability (arXiv 2406.15583)","https://arxiv.org/pdf/2406.15583"],["Liang et al., GPT detectors are biased against non-native English writers","https://arxiv.org/pdf/2304.02819"],["Stanford HAI on detector bias","https://hai.stanford.edu/news/ai-detectors-biased-against-non-native-english-writers"],["Turnitin on false positives","https://turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities.html"],["Kirchenbauer et al., watermark (arXiv 2301.10226)","https://arxiv.org/html/2301.10226v4"],["Google SynthID Text","https://ai.google.dev/responsible/docs/safeguards/synthid"],["Krishna et al., DIPPER paraphrasing (arXiv 2303.13408)","https://arxiv.org/pdf/2303.13408"],["Masrour et al., DAMAGE: humanizer audit (arXiv 2501.03437)","https://arxiv.org/abs/2501.03437"],["Cheng et al., Adversarial Paraphrasing (arXiv 2506.07001)","https://arxiv.org/html/2506.07001v2"],["Creo & Pudasaini, SilverSpeak homoglyphs (arXiv 2406.11239)","https://arxiv.org/abs/2406.11239"],["Pangram technical report (arXiv 2402.14873)","https://arxiv.org/pdf/2402.14873"],["NBER working paper w34223 on detector accuracy","https://www.nber.org/system/files/working_papers/w34223/w34223.pdf"],["Pew Research: AI-favoured words and punctuation","https://www.pewresearch.org/chart/key-words-and-punctuation-favored-by-ai-has-spiked-since-the-release-of-chatgpt"],["Juzek & Ward, Why does ChatGPT delve so much (arXiv 2412.11385)","https://arxiv.org/html/2412.11385v1"],["Wikipedia: Signs of AI writing","https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"],["TechCrunch on the Wikipedia guide","https://techcrunch.com/2025/11/20/the-best-guide-to-spotting-ai-writing-comes-from-wikipedia/"]];
+const $=id=>document.getElementById(id);
+const H={};const pc=x=>Math.round(x*100)+"% AI";
+if(window.THREE){try{for(const k of ["hAI","hHU","hIn","hOut"])H[k]=new Holo($(k))}catch(e){}}
+const holo=(k,t,p)=>{if(H[k])H[k].build(t,p);const c=$(k+"S");if(c)c.textContent=pc(p)};
+holo("hAI",AI_P,analyse(AI_P).p);holo("hHU",HU_P,analyse(HU_P).p);
+$("cmpAIt").textContent=AI_P;$("cmpHUt").textContent=HU_P;shape($("cmpAI"),AI_P);shape($("cmpHU"),HU_P);
+const st=r=>`${r.ss} sentences, average ${r.m.toFixed(1)} words, variation ${r.cv.toFixed(2)}. Lab score: ${Math.round(r.p*100)}% AI.`;
+$("cmpAIs").textContent=st(analyse(AI_P));$("cmpHUs").textContent=st(analyse(HU_P));
+$("traits").innerHTML=TRAITS.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("");
+$("pairs").innerHTML=PAIRS.map((p,i)=>`<div class="pair"><h3>${p[0]}</h3><div><span class="tag ai">AI shape</span><q>${esc(p[1])}</q><div class="shape" id="pa${i}"></div></div><div><span class="tag hu">Human shape</span><q>${esc(p[2])}</q><div class="shape" id="ph${i}"></div></div><p class="why">${p[3]}</p></div>`).join("");
+PAIRS.forEach((p,i)=>{shape($("pa"+i),p[1]);shape($("ph"+i),p[2])});
+$("src").innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a></li>`).join("");
+/* lab */
+const inp=$("inp");let last="";
+try{inp.value=localStorage.getItem("sow-draft")||AI_P}catch(e){inp.value=AI_P}
+function detect(){const r=analyse(inp.value);showScore(r,$("dIn"),$("kIn"),$("sigIn"));shape($("shIn"),inp.value);$("cnt").textContent=r.n+" words";clearTimeout(detect.t);detect.t=setTimeout(()=>holo("hIn",inp.value,r.p),250)}
+function human(){const h=humanize(inp.value,+$("lvl").value);last=h.text;const orig=new Set(sents(inp.value));
+ $("out").innerHTML=h.paras.map(p=>p.map(s=>orig.has(s)?esc(s):`<mark>${esc(s)}</mark>`).join(" ")).join("\n\n")||'<span class="note">Nothing to rewrite.</span>';
+ const r=analyse(h.text);showScore(r,$("dOut"),$("kOut"));shape($("shOut"),h.text);holo("hOut",h.text,r.p);
+ $("chg").innerHTML=h.log.length?h.log.map(l=>`<li>${l}</li>`).join(""):"<li>No AI patterns found to change at this strength.</li>";detect()}
+inp.addEventListener("input",()=>{try{localStorage.setItem("sow-draft",inp.value)}catch(e){}detect()});
+$("bDetect").onclick=detect;$("bHuman").onclick=human;$("lvl").onchange=()=>{if(last)human()};
+$("bSample").onclick=()=>{inp.value=AI_P;detect()};
+$("bUse").onclick=()=>{if(last){inp.value=last;detect()}};
+$("bCopy").onclick=async e=>{try{await navigator.clipboard.writeText(last||inp.value);e.target.textContent="Copied"}catch(x){e.target.textContent="Copy blocked"}setTimeout(()=>e.target.textContent="Copy result",1500)};
+detect();human();
+
+const ROUTES=["detectors","humanizers","compare","patterns","lab","sources"];
+function route(){const h=location.hash.slice(1);const info=ROUTES.includes(h);$("info").hidden=!info;document.querySelector("header.hero").hidden=info;
+ const y=info&&h!=="detectors"?$(h).getBoundingClientRect().top+scrollY-8:0;scrollTo({top:y,behavior:"instant"})}
+const go=h=>{if(location.hash==="#"+h)route();else location.hash=h};
+if(H.hAI)H.hAI.onclick=()=>go("detectors");if(H.hHU)H.hHU.onclick=()=>go("lab");
+$("hAI").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go("detectors")}});
+$("hHU").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go("lab")}});
+if(!window.THREE){$("hAI").onclick=()=>go("detectors");$("hHU").onclick=()=>go("lab")}
+addEventListener("hashchange",route);route();
+}</script>
+</body>
+</html>
